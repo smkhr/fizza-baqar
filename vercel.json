@@ -1,12 +1,49 @@
 {
   "rewrites": [
-    { "source": "/assets/:file", "destination": "https://cdn.jsdelivr.net/gh/smkhr/fizza-baqar@8afd2d8/assets/:file" },
-    { "source": "/make", "destination": "/make.html" },
-    { "source": "/i/:guest", "destination": "/" },
-    { "source": "/to/:guest", "destination": "/" }
+    {
+      "source": "/assets/:file",
+      "destination": "https://cdn.jsdelivr.net/gh/smkhr/fizza-baqar@6c274fc/assets/:file"
+    },
+    {
+      "source": "/make",
+      "destination": "/make.html"
+    },
+    {
+      "source": "/i/:guest",
+      "destination": "/"
+    },
+    {
+      "source": "/to/:guest",
+      "destination": "/"
+    }
   ],
   "headers": [
-    { "source": "/invite.ics", "headers": [{ "key": "Content-Type", "value": "text/calendar; charset=utf-8" }] },
-    { "source": "/make", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/invite.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/make",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600"
+        }
+      ]
+    }
   ]
 }
