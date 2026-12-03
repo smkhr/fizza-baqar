@@ -92,3 +92,15 @@
 .hero-date i{background:var(--gold);width:6px;height:6px}
 .hero .so,.hero .names .script,.hero .names .with{text-shadow:0 0 18px rgba(251,250,247,.95),0 0 4px rgba(251,250,247,.8)}
 @media (max-width:380px){.hero-date{padding:8px 12px}}
+
+/* v6: uniform buttons + tighter closing sections */
+.btns{gap:10px}
+.btn,.btns .btn{box-sizing:border-box;width:168px;height:48px;min-height:48px;padding:0 12px;gap:8px;font-size:.68rem;letter-spacing:.12em;white-space:nowrap;flex:0 0 168px}
+.btn svg{width:15px;height:15px;flex:none}
+@media (max-width:380px){.btn,.btns .btn{width:168px;height:48px;padding:0 12px;letter-spacing:.12em}}
+#venue{padding-bottom:clamp(40px,6vw,64px)}
+#rsvp{padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(16px,3vw,28px)}
+footer{padding-top:clamp(28px,4vw,44px)}
+footer .divider{margin-top:0}
+#venue{padding-bottom:clamp(28px,4vw,40px)}
+#rsvp{padding-top:clamp(28px,4vw,44px)}
