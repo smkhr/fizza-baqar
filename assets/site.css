@@ -49,3 +49,40 @@
   footer .flora--tr{width:84px;top:-30px;right:-14px;opacity:.75}
   footer .flora--bl{width:130px;bottom:-40px;left:-30px}
 }
+/* v4: responsive polish */
+@media (min-width:721px) and (max-width:1100px) and (orientation:portrait){
+  .hero{padding-top:90px;padding-bottom:max(46vh,420px);min-height:100svh;background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(166,191,181,.28),transparent 70%)}
+  .hero__bg{top:auto;height:max(58%,520px);background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+  .hero__bg img{object-position:82% 100%}
+  .hero__veil{background:linear-gradient(180deg,rgba(244,243,238,0) 84%,var(--paper) 100%)}
+}
+@media (max-width:380px){
+  section{padding-left:16px;padding-right:16px}
+  .hero{padding-top:48px;padding-bottom:max(44vh,320px)}
+  .bismillah{font-size:24px}
+  .bismillah-en,.hosts-intro,.invite-line{letter-spacing:.1em;font-size:.62rem}
+  .hosts{font-size:.98rem;letter-spacing:.05em}
+  .names{margin:14px 0 2px}
+  .names .script{font-size:40px}
+  .names .with{font-size:20px}
+  .so{font-size:.74rem;letter-spacing:.12em}
+  .hero-date{font-size:.66rem;gap:8px;padding:7px 8px;letter-spacing:.1em}
+  .promise p{letter-spacing:.06em;font-size:.78rem}
+  .envelope{width:84vw}
+  .cover__guest{font-size:30px}
+  .countdown{gap:6px}
+  .cd small{letter-spacing:.1em}
+  .btn{padding:13px 16px;letter-spacing:.12em}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .cover{padding:12px}
+  .envelope{width:calc(46vh * 1.45);max-width:360px}
+  .cover__text{margin-top:10px}
+  .cover__dear{font-size:.62rem}
+  .cover__guest{font-size:30px;margin:0 0 2px}
+  .cover__hint{font-size:.6rem}
+  .cover__flora-l{height:44vh}
+  .cover__flora-r{height:50vh}
+  .hero{padding-top:40px;padding-bottom:120px}
+  .names .script{font-size:52px}
+}

@@ -2,22 +2,6 @@
 var EVENT = new Date("2026-12-28T20:00:00+05:00");
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Personalised guest name: ?to=Name  or  /i/Name-Here
-var guest = "";
-try{
-var q = new URLSearchParams(location.search).get("to");
-if(q) guest = q;
-else{
-var m = location.pathname.match(/^\/(?:i|to)\/([^\/?#]+)/);
-if(m) guest = decodeURIComponent(m[1]).replace(/[-_+]+/g," ");
-}
-}catch(e){}
-guest = guest.trim().slice(0,60);
-if(guest){
-document.getElementById("dearLabel").textContent = "Dear";
-document.getElementById("guestName").textContent = guest;
-var n = document.getElementById("rName"); if(n) n.value = guest;
-}
-// Open envelope
 var cover = document.getElementById("cover");
 function openInvite(){
 if(cover.classList.contains("open")) return;
