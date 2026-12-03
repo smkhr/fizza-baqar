@@ -3,9 +3,47 @@ var EVENT = new Date("2026-12-28T20:00:00+05:00");
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Personalised guest name: ?to=Name  or  /i/Name-Here
 var cover = document.getElementById("cover");
+
+// ---- Background music (original composition, assets/wedding-music.mp3) ----
+var music = new Audio("/assets/wedding-music.mp3");
+music.loop = true; music.preload = "auto"; music.setAttribute("playsinline","");
+var muted = false, fadeTimer;
+var mBtn = document.createElement("button");
+mBtn.className = "music-btn"; mBtn.type = "button";
+mBtn.setAttribute("aria-label","Mute music");
+mBtn.innerHTML = '<span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="mb-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
+document.body.appendChild(mBtn);
+function fadeTo(target, ms){
+  clearInterval(fadeTimer);
+  var start = music.volume, t0 = Date.now();
+  fadeTimer = setInterval(function(){
+    var k = Math.min(1,(Date.now()-t0)/ms);
+    try{ music.volume = start + (target-start)*k; }catch(e){}
+    if(k>=1) clearInterval(fadeTimer);
+  }, 50);
+}
+function playMusic(){
+  try{ music.volume = 0; }catch(e){}
+  var p = music.play();
+  if(p && p.then){ p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); }).catch(function(){ mBtn.classList.remove("playing"); muted = true; mBtn.classList.add("off"); }); }
+  else { fadeTo(0.55, 3000); mBtn.classList.add("playing"); }
+}
+mBtn.addEventListener("click", function(){
+  muted = !muted;
+  mBtn.classList.toggle("off", muted);
+  mBtn.setAttribute("aria-label", muted ? "Play music" : "Mute music");
+  if(muted){ music.pause(); mBtn.classList.remove("playing"); }
+  else playMusic();
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){ music.pause(); }
+  else if(!muted && cover.classList.contains("open")){ music.play().catch(function(){}); }
+});
 function openInvite(){
 if(cover.classList.contains("open")) return;
 cover.classList.add("open");
+mBtn.classList.add("show");
+if(!muted) playMusic();
 setTimeout(function(){ document.body.classList.remove("locked"); window.scrollTo(0,0); }, reduce ? 0 : 1500);
 setTimeout(function(){ reveals.forEach(function(el){ if(inView(el)) el.classList.add("in"); }); startPetals(); }, reduce ? 0 : 1300);
 }
