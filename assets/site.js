@@ -25,25 +25,42 @@ function fadeTo(target, ms){
 function playMusic(){
   try{ music.volume = 0; }catch(e){}
   var p = music.play();
-  if(p && p.then){ p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); }).catch(function(){ mBtn.classList.remove("playing"); muted = true; mBtn.classList.add("off"); }); }
+  if(p && p.then){ p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); }).catch(function(){ mBtn.classList.remove("playing"); armUnlock(); }); }
   else { fadeTo(0.55, 3000); mBtn.classList.add("playing"); }
 }
-mBtn.addEventListener("click", function(){
+mBtn.addEventListener("click", function(e){
+  e.stopPropagation();
   muted = !muted;
   mBtn.classList.toggle("off", muted);
   mBtn.setAttribute("aria-label", muted ? "Play music" : "Mute music");
   if(muted){ music.pause(); mBtn.classList.remove("playing"); }
   else playMusic();
 });
+// Try to start as soon as the page loads; browsers that block sound
+// until the first interaction get it on the very first tap/click/key.
+var unlockEvents = ["pointerdown","touchend","click","keydown"];
+function unlock(){
+  unlockEvents.forEach(function(ev){ document.removeEventListener(ev, unlock, true); });
+  if(!muted && music.paused) playMusic();
+}
+function armUnlock(){ unlockEvents.forEach(function(ev){ document.addEventListener(ev, unlock, true); }); }
+mBtn.classList.add("show");
+(function autoStart(){
+  try{ music.volume = 0; }catch(e){}
+  var p = music.play();
+  if(p && p.then){
+    p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); })
+     .catch(function(){ armUnlock(); });
+  } else { armUnlock(); }
+})();
 document.addEventListener("visibilitychange", function(){
   if(document.hidden){ music.pause(); }
-  else if(!muted && cover.classList.contains("open")){ music.play().catch(function(){}); }
+  else if(!muted && mBtn.classList.contains("playing")){ music.play().catch(function(){}); }
 });
 function openInvite(){
 if(cover.classList.contains("open")) return;
 cover.classList.add("open");
-mBtn.classList.add("show");
-if(!muted) playMusic();
+if(!muted && music.paused) playMusic();
 setTimeout(function(){ document.body.classList.remove("locked"); window.scrollTo(0,0); }, reduce ? 0 : 1500);
 setTimeout(function(){ reveals.forEach(function(el){ if(inView(el)) el.classList.add("in"); }); startPetals(); }, reduce ? 0 : 1300);
 }
