@@ -86,3 +86,9 @@
   .hero{padding-top:40px;padding-bottom:120px}
   .names .script{font-size:52px}
 }
+/* v5: stronger date + text legibility over photo */
+.hero-date{background:rgba(251,250,247,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(184,149,90,.65);border-radius:999px;padding:11px 26px;color:var(--teal-deep);font-weight:600;box-shadow:0 10px 30px -14px rgba(32,82,93,.45)}
+.hero-date span{text-shadow:none}
+.hero-date i{background:var(--gold);width:6px;height:6px}
+.hero .so,.hero .names .script,.hero .names .with{text-shadow:0 0 18px rgba(251,250,247,.95),0 0 4px rgba(251,250,247,.8)}
+@media (max-width:380px){.hero-date{padding:8px 12px}}
