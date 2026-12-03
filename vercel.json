@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/assets/:file",
-      "destination": "https://cdn.jsdelivr.net/gh/smkhr/fizza-baqar@6c274fc/assets/:file"
+      "destination": "https://cdn.jsdelivr.net/gh/smkhr/fizza-baqar@9e1298e/assets/:file"
     },
     {
       "source": "/make",
