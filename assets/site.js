@@ -1,6 +1,5 @@
 (function(){
 var EVENT = new Date("2026-12-28T20:00:00+05:00");
-var PHONE = "923002645295";
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Personalised guest name: ?to=Name  or  /i/Name-Here
 var guest = "";
@@ -69,26 +68,6 @@ setTimeout(tick, 1000 - (Date.now()%1000));
 }
 tick();
 // RSVP
-var count = 1, gOut = document.getElementById("gCount");
-gMinus.onclick = function(){ count = Math.max(1,count-1); gOut.textContent = count; };
-gPlus.onclick = function(){ count = Math.min(20,count+1); gOut.textContent = count; };
-[].forEach.call(document.querySelectorAll('input[name="att"]'), function(r){
-r.addEventListener("change", function(){ document.getElementById("guestField").style.display = attYes.checked ? "" : "none"; });
-});
-document.getElementById("rsvpForm").addEventListener("submit", function(e){
-e.preventDefault();
-var name = rName.value.trim();
-var err = document.getElementById("nameErr");
-if(!name){ err.style.display="block"; rName.focus(); return; }
-err.style.display="none";
-var msg = attYes.checked
-? "Assalam o Alaikum! This is " + name + ". InshaAllah I will attend the wedding of Fizza & Baqar on Monday, 28 December 2026" + (count>1 ? " — " + count + " guests in total." : ".") + " Congratulations!"
-: "Assalam o Alaikum! This is " + name + ". Unfortunately I won't be able to attend the wedding of Fizza & Baqar on 28 December 2026. Heartfelt congratulations and duas for the couple!";
-window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-toast(attYes.checked ? "Thank you! We can't wait to see you." : "Thank you for letting us know.");
-});
-function toast(t){ var el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); setTimeout(function(){ el.classList.remove("show"); }, 3200); }
-// Gentle falling petals (a short shower on open, then occasional)
 var petals = document.getElementById("petals");
 var colors = ["#8ea79a","#5f8f9e","#b9cfc3","#e6d3a8","#2f7491"];
 function petal(){

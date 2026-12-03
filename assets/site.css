@@ -37,3 +37,15 @@
   .cover__flora-r{height:34vh}
 }
 
+
+/* v3: RSVP contacts only */
+#rsvp{padding-top:clamp(56px,8vw,90px);padding-bottom:clamp(40px,6vw,70px)}
+#rsvp .hosts-rsvp{margin-top:18px}
+#rsvp .hosts-rsvp ul{flex-direction:column;gap:10px;margin:0 0 6px}
+#rsvp .hosts-rsvp li{font-size:clamp(.95rem,2.4vw,1.1rem);color:var(--teal)}
+#rsvp .phone{font-size:clamp(1.1rem,3vw,1.3rem);color:var(--navy);margin-top:16px}
+@media (max-width:720px){
+  footer{padding-bottom:150px}
+  footer .flora--tr{width:84px;top:-30px;right:-14px;opacity:.75}
+  footer .flora--bl{width:130px;bottom:-40px;left:-30px}
+}
