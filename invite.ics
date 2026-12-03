@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fizza and Baqar//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fizza-baqar-wedding-20261228@invite
+DTSTAMP:20261204T000000Z
+DTSTART:20261228T150000Z
+DTEND:20261228T190000Z
+SUMMARY:Wedding — Fizza Abbas with Baqar Sajjad
+DESCRIPTION:Gathering 8:00 PM · Dinner 9:00 PM\nHosted by Mr & Mrs Syed Nadir Abbas Zaidi
+LOCATION:Venus Banquet\, Near Baloch Colony Flyover\, Karachi
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Fizza & Baqar wedding tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
