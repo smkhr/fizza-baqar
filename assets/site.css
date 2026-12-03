@@ -131,3 +131,7 @@ footer .divider{margin-top:0}
 @media (max-width:380px){.hero-date{gap:8px;letter-spacing:.1em;padding:8px 6px!important;font-size:.68rem}}
 .music-btn{width:48px;height:48px}
 @media (min-width:1024px){.music-btn{right:24px;bottom:24px}}
+/* v9: one date style for every screen */
+.hero-date{font-size:clamp(.7rem,2.4vw,.88rem)!important;letter-spacing:.18em!important;gap:clamp(8px,2vw,16px)!important;padding:10px clamp(10px,2.4vw,22px)!important}
+@media (max-width:380px){.hero-date{letter-spacing:.1em!important;gap:7px!important;padding:9px 6px!important;font-size:.66rem!important}}
+.music-btn{opacity:1;transform:none;pointer-events:auto;transition:box-shadow .2s}

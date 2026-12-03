@@ -7,60 +7,69 @@ var cover = document.getElementById("cover");
 // ---- Background music (original composition, assets/wedding-music.mp3) ----
 var music = new Audio("/assets/wedding-music.mp3");
 music.loop = true; music.preload = "auto"; music.setAttribute("playsinline","");
-var muted = false, fadeTimer;
+var wantSound = true, fadeTimer, VOL = 0.55;
 var mBtn = document.createElement("button");
-mBtn.className = "music-btn"; mBtn.type = "button";
+mBtn.className = "music-btn show"; mBtn.type = "button";
 mBtn.setAttribute("aria-label","Mute music");
 mBtn.innerHTML = '<span class="mb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="mb-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
 document.body.appendChild(mBtn);
-function fadeTo(target, ms){
+function ui(){
+  var playing = !music.paused && !music.muted;
+  mBtn.classList.toggle("playing", playing);
+  mBtn.classList.toggle("off", !wantSound);
+  mBtn.setAttribute("aria-label", wantSound ? "Mute music" : "Play music");
+  mBtn.setAttribute("aria-pressed", wantSound ? "false" : "true");
+}
+["play","playing","pause","volumechange"].forEach(function(ev){ music.addEventListener(ev, ui); });
+function fadeIn(){
   clearInterval(fadeTimer);
-  var start = music.volume, t0 = Date.now();
+  var t0 = Date.now();
+  try{ music.volume = 0; }catch(e){}
   fadeTimer = setInterval(function(){
-    var k = Math.min(1,(Date.now()-t0)/ms);
-    try{ music.volume = start + (target-start)*k; }catch(e){}
+    var k = Math.min(1,(Date.now()-t0)/3000);
+    try{ music.volume = VOL*k; }catch(e){}
     if(k>=1) clearInterval(fadeTimer);
   }, 50);
 }
-function playMusic(){
-  try{ music.volume = 0; }catch(e){}
+function start(){
+  if(!wantSound) return;
+  music.muted = false;
+  if(!music.paused) return;
   var p = music.play();
-  if(p && p.then){ p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); }).catch(function(){ mBtn.classList.remove("playing"); armUnlock(); }); }
-  else { fadeTo(0.55, 3000); mBtn.classList.add("playing"); }
+  if(p && p.then) p.then(function(){ if(wantSound) fadeIn(); else stop(); }).catch(function(){ armUnlock(); });
+  else fadeIn();
+}
+function stop(){
+  clearInterval(fadeTimer);
+  music.muted = true;           // silence immediately, even if a play() is still pending
+  music.pause();
+  ui();
 }
 mBtn.addEventListener("click", function(e){
-  e.stopPropagation();
-  muted = !muted;
-  mBtn.classList.toggle("off", muted);
-  mBtn.setAttribute("aria-label", muted ? "Play music" : "Mute music");
-  if(muted){ music.pause(); mBtn.classList.remove("playing"); }
-  else playMusic();
+  e.preventDefault(); e.stopPropagation();
+  wantSound = !wantSound;
+  if(wantSound) start(); else stop();
+  ui();
 });
-// Try to start as soon as the page loads; browsers that block sound
-// until the first interaction get it on the very first tap/click/key.
+// Browsers that block sound until the first interaction: start on the first tap/click/key
+// anywhere except the mute button itself.
 var unlockEvents = ["pointerdown","touchend","click","keydown"];
-function unlock(){
+function unlock(e){
+  if(e && e.target && e.target.closest && e.target.closest(".music-btn")) return;
   unlockEvents.forEach(function(ev){ document.removeEventListener(ev, unlock, true); });
-  if(!muted && music.paused) playMusic();
+  start();
 }
 function armUnlock(){ unlockEvents.forEach(function(ev){ document.addEventListener(ev, unlock, true); }); }
-mBtn.classList.add("show");
-(function autoStart(){
-  try{ music.volume = 0; }catch(e){}
-  var p = music.play();
-  if(p && p.then){
-    p.then(function(){ fadeTo(0.55, 3000); mBtn.classList.add("playing"); })
-     .catch(function(){ armUnlock(); });
-  } else { armUnlock(); }
-})();
 document.addEventListener("visibilitychange", function(){
-  if(document.hidden){ music.pause(); }
-  else if(!muted && mBtn.classList.contains("playing")){ music.play().catch(function(){}); }
+  if(document.hidden){ if(!music.paused) { music.pause(); music._resume = true; } }
+  else if(music._resume && wantSound){ music._resume = false; start(); }
 });
+ui();
+start();   // try autoplay on load
 function openInvite(){
 if(cover.classList.contains("open")) return;
 cover.classList.add("open");
-if(!muted && music.paused) playMusic();
+start();
 setTimeout(function(){ document.body.classList.remove("locked"); window.scrollTo(0,0); }, reduce ? 0 : 1500);
 setTimeout(function(){ reveals.forEach(function(el){ if(inView(el)) el.classList.add("in"); }); startPetals(); }, reduce ? 0 : 1300);
 }
