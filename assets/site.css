@@ -121,3 +121,13 @@ footer .divider{margin-top:0}
 @media print{.music-btn{display:none}}
 
 .music-btn{z-index:60}
+/* v8: date line — classic gold rules (no frame), darker text, identical on web + mobile */
+.hero-date{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  border-top:1px solid rgba(184,149,90,.7)!important;border-bottom:1px solid rgba(184,149,90,.7)!important;
+  padding:10px 22px!important;gap:16px;color:#173f48;font-weight:600;letter-spacing:.2em;
+  text-shadow:0 0 14px rgba(251,250,247,.95),0 0 3px rgba(251,250,247,.9)}
+.hero-date i{background:var(--gold);width:6px;height:6px}
+@media (max-width:720px){.hero-date{gap:10px;letter-spacing:.14em;padding:9px 12px!important;font-size:.78rem}}
+@media (max-width:380px){.hero-date{gap:8px;letter-spacing:.1em;padding:8px 6px!important;font-size:.68rem}}
+.music-btn{width:48px;height:48px}
+@media (min-width:1024px){.music-btn{right:24px;bottom:24px}}
